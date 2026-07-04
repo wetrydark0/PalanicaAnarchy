@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PalanicaAnarchy - Minecraft Server</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f1419;
+            color: #d0d0d0;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* ===== НАВІГАЦІЯ ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #0f1419;
+            border-bottom: 1px solid #2a2f3a;
+            padding: 1.2rem 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #d4af37;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #a8a8a8;
+            text-decoration: none;
+            padding: 0.5rem 0;
+            transition: color 0.25s;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        /* ===== ОСНОВНА СТРУКТУРА ===== */
+        main {
+            margin-top: 70px;
+            min-height: 100vh;
+        }
+
+        section {
+            display: none;
+            padding: 5rem 2rem;
+            min-height: 100vh;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== ГЕРОЙ СЕКЦІЯ ===== */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 2.5rem;
+            min-height: 100vh;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #d4af37;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #8a8a8a;
+            max-width: 600px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.95rem 2.2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #e5c158;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .server-info {
+            background: rgba(26, 31, 44, 0.6);
+            border: 1px solid #2a3a4a;
+            border-radius: 2px;
+            padding: 2.5rem;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .server-info h3 {
+            color: #888;
+            margin-bottom: 1.2rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .server-info p {
+            font-size: 1.4rem;
+            color: #d4af37;
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .server-info .btn {
+            width: 100%;
+        }
+
+        /* ===== ЗАГОЛОВКИ СЕКЦІЙ ===== */
+        h2 {
+            font-size: 2.8rem;
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== ОСОБЛИВОСТІ ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: transparent;
+            border: 1px solid #2a3a4a;
+            padding: 2.2rem;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== СЛАЙДЕР ===== */
+        .slider-container {
+            max-width: 650px;
+            margin: 4rem auto;
+            border: 1px solid #2a3a4a;
+            border-radius: 2px;
+            overflow: hidden;
+            background: rgba(26, 31, 44, 0.4);
+        }
+
+        .slide {
+            display: none;
+            padding: 3rem 2.5rem;
+            text-align: center;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .slide p {
+            color: #888;
+            margin-bottom: 1.5rem;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            padding: 1.5rem 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .slide-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #444;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 1px solid #555;
+        }
+
+        .slide-dot.active {
+            background: #d4af37;
+            border-color: #d4af37;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* ===== ПРАВИЛА ===== */
+        .rules-list {
+            max-width: 750px;
+            margin: 2rem auto;
+        }
+
+        .rule-item {
+            background: transparent;
+            border-left: 3px solid #d4af37;
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            border-radius: 0;
+        }
+
+        .rule-item h4 {
+            color: #d4af37;
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .rule-item p {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        /* ===== КОМАНДИ ===== */
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .command-card {
+            background: transparent;
+            border: 1px solid #2a3a4a;
+            padding: 1.8rem;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .command-card:hover {
+            border-color: #7cb342;
+            background: rgba(124, 179, 66, 0.03);
+        }
+
+        .command-card code {
+            background: rgba(0, 0, 0, 0.3);
+            color: #7cb342;
+            padding: 0.6rem 1rem;
+            border-radius: 2px;
+            display: block;
+            margin-bottom: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+        }
+
+        .command-card h3 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .command-card p {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== МАГАЗИН ===== */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .shop-item {
+            background: transparent;
+            border: 1px solid #2a3a4a;
+            padding: 2rem;
+            border-radius: 2px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .shop-item:hover {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .shop-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: #d4af37;
+            padding: 0.5rem 1rem;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .shop-item h3 {
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .shop-item .price {
+            color: #7cb342;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 1.2rem 0;
+        }
+
+        .shop-item p {
+            color: #888;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .shop-item ul {
+            list-style: none;
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 2;
+        }
+
+        .shop-info-box {
+            background: transparent;
+            border: 1px solid #2a3a4a;
+            padding: 2.5rem;
+            border-radius: 2px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .shop-info-box h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .shop-info-box p {
+            color: #888;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: transparent;
+            border-top: 1px solid #2a3a4a;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #888;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: color 0.25s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .social-links a:hover {
+            color: #e5c158;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 0.8rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 2rem;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .highlight {
+            color: #d4af37;
+        }
+
+        section {
+            animation: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- НАВІГАЦІЯ -->
+    <header>
+        <nav>
+            <div class="logo">⚔️ PalanicaAnarchy</div>
+            <ul>
+                <li><a href="#" data-section="home" class="nav-link active">Головна</a></li>
+                <li><a href="#" data-section="about" class="nav-link">Про</a></li>
+                <li><a href="#" data-section="rules" class="nav-link">Правила</a></li>
+                <li><a href="#" data-section="commands" class="nav-link">Команди</a></li>
+                <li><a href="#" data-section="shop" class="nav-link">Донат</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ОСНОВНИЙ КОНТЕНТ -->
+    <main>
+        <!-- ГОЛОВНА СТОРІНКА -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>PALANICAANARCHY</h1>
+                <p>Світ без правил • Свобода будівництва • Рушник пригод</p>
+                
+                <div class="server-info">
+                    <h3>IP Сервера</h3>
+                    <p id="serverIP">play.palanica.su:25565</p>
+                    <button class="btn btn-secondary" onclick="copyToClipboard('serverIP', this)">📋 Копіювати IP</button>
+                </div>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.querySelector('[data-section=\"about\"]').click()">Дізнатись більше</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРО СЕРВЕР -->
+        <section id="about">
+            <div class="container">
+                <h2>Про сервер</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏗️</div>
+                        <h3>Вільне будівництво</h3>
+                        <p>Будуйте все, що завгодно. Немає обмежень на творчість. Ваш світ, ваші правила.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">⚙️</div>
+                        <h3>Спеціальні плагіни</h3>
+                        <p>Унікальна система гри з кастомними механіками та цікавими нововведеннями.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Активна спільнота</h3>
+                        <p>Гарна й дружня команда гравців. Разом веселіше будувати та досліджувати.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Minecraft 1.21.x</h3>
+                        <p>Встановлена новітня версія з усіма сучасними властивостями гри.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Постійна підтримка</h3>
+                        <p>Адміністрація завжди на зв'язку. Проблеми вирішуються швидко та справедливо.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎁</div>
+                        <h3>События та конкурси</h3>
+                        <p>Регулярні конкурси, розіграші та спеціальні события на сервері.</p>
+                    </div>
+                </div>
+
+                <!-- СЛАЙДЕР -->
+                <div class="slider-container">
+                    <div class="slide active">
+                        <h3>🎮 Ігровий процес</h3>
+                        <p>На нашому сервері ви знайдете безліч можливостей для розвитку. Відкритий світ, торгівля, командна гра та багато іншого. Кожен гравець знайде щось для себе.</p>
+                    </div>
+
+                    <div class="slide">
+                        <h3>🛡️ Безпека</h3>
+                        <p>Ваші будівлі захищені від грієферів. Система захисту територій дозволяє вам безпечно будувати та розвиватися.</p>
+                    </div>
+
+                    <div class="slide">
+                        <h3>🌟 Розвиток</h3>
+                        <p>Постійне оновлення та додавання нового контенту. Ваш голос важливий для нас, і ми прислухаємось до пропозицій спільноти.</p>
+                    </div>
+
+                    <div class="slider-dots">
+                        <div class="slide-dot active" data-slide="0"></div>
+                        <div class="slide-dot" data-slide="1"></div>
+                        <div class="slide-dot" data-slide="2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРАВИЛА -->
+        <section id="rules">
+            <div class="container">
+                <h2>Правила сервера</h2>
+                
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <h4>Повага до гравців</h4>
+                        <p>Заборонено образливість, дискримінація, спам у чаті та агресія до інших гравців. Це торкається всіх без винятку.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <h4>Заборона на читинг</h4>
+                        <p>Використання хаків, модів для отримання переваги та інших читерських утиліт суворо заборонено. Це призведе до інстант-бану.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <h4>Захист гравців</h4>
+                        <p>Розміщуйте Warp точки публічно. Приватні території повинні мати знак, що вона приватна і захищена.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <h4>Немає дюп-експлуатів</h4>
+                        <p>Використання багів, глітчів та експлуатів в ігровій механіці категорично заборонено. Повідомляйте про них адміністрації.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <h4>Реклама</h4>
+                        <p>Заборонено розповсюджувати посилання на інші сервери та платіжні системи без дозволу адміністрації.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <h4>Азартні ігри</h4>
+                        <p>Заборонено ставки на вещи та валюту. Торгівля дозволена тільки через офіційну систему економіки.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КОМАНДИ -->
+        <section id="commands">
+            <div class="container">
+                <h2>Команди та вики</h2>
+                
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <code>/home</code>
+                        <h3>Дом</h3>
+                        <p>Встановити або повернутися до своєї домашної точки.</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/warp [назва]</code>
+                        <h3>Варп</h3>
+                        <p>Телепортуватися на публічні точки. Список: /warps</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/tpa [гравець]</code>
+                        <h3>Запрос</h3>
+                        <p>Запросити телепортацію до гравця або на твою точку.</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/balance</code>
+                        <h3>Баланс</h3>
+                        <p>Переглянути свій баланс золота на сервері.</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/pay [гравець] [сума]</code>
+                        <h3>Платіж</h3>
+                        <p>Перевести золото іншому гравцю.</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/kit [назва]</code>
+                        <h3>Набори</h3>
+                        <p>Отримати пристойний набір при першому заході.</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/claim</code>
+                        <h3>Захист</h3>
+                        <p>Захистити свою територію від інших гравців.</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/shop</code>
+                        <h3>Магазин</h3>
+                        <p>Купувати та продавати речі іншим гравцям.</p>
+                    </div>
+
+                    <div class="command-card">
+                        <code>/ticket [тема]</code>
+                        <h3>Ticket</h3>
+                        <p>Написати скаргу або запитання до модератора.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ДОНАТ -->
+        <section id="shop">
+            <div class="container">
+                <h2>Донат та привілеї</h2>
+                
+                <div class="shop-grid">
+                    <div class="shop-item">
+                        <div class="shop-badge">Популярно</div>
+                        <h3>VIP</h3>
+                        <p>Базовий набір для підтримки</p>
+                        <div class="price">99 ₽</div>
+                        <ul>
+                            <li>✓ Префікс у чаті</li>
+                            <li>✓ 5 дом-точок</li>
+                            <li>✓ +1000 золота</li>
+                        </ul>
+                        <button class="btn btn-primary">Купити</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div class="shop-badge">РЕКОМЕНДУЄТЬСЯ</div>
+                        <h3>VIP+</h3>
+                        <p>Розширені привілеї</p>
+                        <div class="price">199 ₽</div>
+                        <ul>
+                            <li>✓ Все з VIP</li>
+                            <li>✓ 10 дом-точок</li>
+                            <li>✓ +2500 золота</li>
+                            <li>✓ Кольоровий ник</li>
+                        </ul>
+                        <button class="btn btn-primary">Купити</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div class="shop-badge">ТОП</div>
+                        <h3>ELITE</h3>
+                        <p>Максимальні переваги</p>
+                        <div class="price">499 ₽</div>
+                        <ul>
+                            <li>✓ Все з VIP+</li>
+                            <li>✓ 20 дом-точок</li>
+                            <li>✓ +5000 золота</li>
+                            <li>✓ Приватний чат</li>
+                        </ul>
+                        <button class="btn btn-primary">Купити</button>
+                    </div>
+                </div>
+
+                <div class="shop-info-box">
+                    <h3>Підтримай сервер</h3>
+                    <p>Донати допомагають підтримувати якість сервера та розвивати новий контент. Дякуємо за розуміння 💛</p>
+                    <button class="btn btn-secondary">Переглянути всі товари</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 PalanicaAnarchy. Усі права захищені.</p>
+        <div class="social-links">
+            <a href="#" onclick="copyLink(event, 'discord')">💬 Discord</a>
+            <a href="#" onclick="copyLink(event, 'telegram')">📱 Telegram</a>
+            <a href="#" onclick="copyLink(event, 'tiktok')">🎵 TikTok</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.85rem;">Minecraft є товарним знаком Microsoft Corporation.</p>
+    </footer>
+
+    <script>
+        // НАВІГАЦІЯ
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                document.querySelectorAll('section').forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                const sectionId = link.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+                window.scrollTo(0, 70);
+            });
+        });
+
+        // СЛАЙДЕР
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slide-dot');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Автоматичний слайдер
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 6000);
+
+        // КОПІЮВАННЯ IP
+        function copyToClipboard(elementId, button) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✅ Скопійовано!';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        // КОПІЮВАННЯ ПОСИЛАНЬ
+        const socialLinks = {
+            discord: '',
+            telegram: '',
+            tiktok: ''
+        };
+
+        function copyLink(event, platform) {
+            event.preventDefault();
+
+            if (!socialLinks[platform]) {
+                alert(`Посилання на ${platform} ще не додано`);
+                return;
+            }
+
+            navigator.clipboard.writeText(socialLinks[platform]).then(() => {
+                alert('✅ Посилання скопійовано!');
+            });
+        }
+
+        // ЛОГОТИП
+        document.querySelector('.logo').addEventListener('click', () => {
+            document.querySelector('[data-section="home"]').click();
+        });
+    </script>
+</body>
+</html>
